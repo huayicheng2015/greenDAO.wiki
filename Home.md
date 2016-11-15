@@ -18,4 +18,32 @@ public class Note {
     ...
 ```
 
-一般来说，
+一般来说，一个实体是一个被持续保存在数据库中的类（e.g. 一行，一个对象）。一个实体包含映射到数据库列名的属性。
+
+现在编译工程，比如在Android Studio中点击“Build>Make project”。这样会触发greenDAO生成DAO类，比如```NoteDao.java```，它可以帮助我们在数据库中添加笔记。
+### 插入和删除笔记
+要知道如何添加一些笔记，先看一下[NoteActivity](https://github.com/greenrobot/greenDAO/blob/master/examples/DaoExample/src/main/java/org/greenrobot/greendao/example/NoteActivity.java)类。首先，我们必须要准备一个针对```Note```类的DAO对象，我们可以在```onCreate()```中这样做：
+```Java
+// get the note DAO
+DaoSession daoSession = ((App) getApplication()).getDaoSession();
+noteDao = daoSession.getNoteDao();
+```
+
+当用户点击添加按钮时，方法```addNote()```就会被调用。在那里，我们创建一个新的```Note```对象并且把它传给DAOs的```insert()```方法，以便于在数据库中插入：
+```Java
+Note note = new Note(null, noteText, comment, new Date());
+noteDao.insert(note);
+Log.d("DaoExample", "Inserted new note, ID: " + note.getId());
+```
+
+注意，当我们在创建笔记时，并没有传进一个id。在这种情况下，数据库会决定这条笔记的id。DAO会在从插入返回前自动设置新的id（查看Log日志）。
+
+删除一条笔记也是一如既往，查看```NoteClickListener```：
+```Java
+noteDao.deleteByKey(id);
+```
+
+如果你玩得很六的话，你可以探索```NoteDao```的其它方法，诸如```loadAll()```和```update()```。
+### 设置数据库
+现在你已经看过DAOs了，但是如何初始化greenDAO以及底层数据库呢？  
+通常你需要先初始化一个```DaoSession```，
