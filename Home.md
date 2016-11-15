@@ -46,4 +46,11 @@ noteDao.deleteByKey(id);
 如果你玩得很六的话，你可以探索```NoteDao```的其它方法，诸如```loadAll()```和```update()```。
 ### 设置数据库
 现在你已经看过DAOs了，但是如何初始化greenDAO以及底层数据库呢？  
-通常你需要先初始化一个```DaoSession```，
+通常你需要先初始化一个```DaoSession```，而它是典型地只在整个App中做一次，在类[Application](https://github.com/greenrobot/greenDAO/blob/master/examples/DaoExample/src/main/java/org/greenrobot/greendao/example/App.java)中：
+```Java
+DevOpenHelper helper = new DevOpenHelper(this, "notes-db");
+Database db = helper.getWritableDb();
+daoSession = new DaoMaster(db).newSession();
+```
+
+数据库由生成的```DaoMaster```类提供的帮助类```DevOpenHelper```创建。
