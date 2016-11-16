@@ -53,4 +53,10 @@ Database db = helper.getWritableDb();
 daoSession = new DaoMaster(db).newSession();
 ```
 
-数据库由生成的```DaoMaster```类提供的帮助类```DevOpenHelper```创建。
+数据库由生成的```DaoMaster```类提供的帮助类```DevOpenHelper```创建。它是给你设置数据库的```DaoMaster```中```OpenHelper```类的一个实现。而不再需要写"CREATE TABLE"语句。
+
+activity和fragment可以通过调用```getDaoSession()```来访问所有实体的DAO，就像上面描述的插入和删除笔记。
+### 扩展和添加实体
+你只要简单地修改或者创建Java类并以相同方式加上注解，就可以扩展或创建新的实体。接着重新构建工程。
+
+详情请看[Modelling entities](http://greenrobot.org/greendao/documentation/modelling-entities/)。
