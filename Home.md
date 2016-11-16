@@ -61,6 +61,6 @@ activity和fragment可以通过调用```getDaoSession()```来访问所有实体�
 
 详情请看[Modelling entities](http://greenrobot.org/greendao/documentation/modelling-entities/)。
 ### 下一步
-现在你已经有了一个对greenDAO的初步印象了，我想自己亲手来一遍是个不错的想法。继续看[文档](http://greenrobot.org/greendao/documentation/)，就从[介绍](http://greenrobot.org/greendao/documentation/introduction/)开始吧。
+现在你已经有了一个对greenDAO的初步印象了，我想自己亲手来一遍是个不错的想法。继续看[文档](http://greenrobot.org/greendao/documentation/)，就从[介绍](https://github.com/huayicheng2015/greenDAO/wiki/%E4%BB%8B%E7%BB%8D)开始吧。
 
 最后，如果你还没找到你想要的，请[告诉我们](http://greenrobot.org/contact-support/)。
