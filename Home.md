@@ -60,3 +60,7 @@ activity和fragment可以通过调用```getDaoSession()```来访问所有实体�
 你只要简单地修改或者创建Java类并以相同方式加上注解，就可以扩展或创建新的实体。接着重新构建工程。
 
 详情请看[Modelling entities](http://greenrobot.org/greendao/documentation/modelling-entities/)。
+### 下一步
+现在你已经有了一个对greenDAO的初步印象了，我想自己亲手来一遍是个不错的想法。继续看[文档](http://greenrobot.org/greendao/documentation/)，就从[介绍](http://greenrobot.org/greendao/documentation/introduction/)开始吧。
+
+最后，如果你还没找到你想要的，请[告诉我们](http://greenrobot.org/contact-support/)。
